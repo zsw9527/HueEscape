@@ -1,0 +1,20 @@
+page {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: #111827;
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  line-height: 1;
+}
+
+button::after {
+  border: 0;
+}

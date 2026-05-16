@@ -1,0 +1,79 @@
+<view class="game-page">
+  <canvas
+    id="gameCanvas"
+    type="2d"
+    class="game-canvas"
+    bindtouchstart="handleTouchStart"
+    bindtouchmove="handleTouchMove"
+    bindtouchend="handleTouchEnd"
+    bindtouchcancel="handleTouchEnd"
+  ></canvas>
+
+  <view class="hud">
+    <view>
+      <view class="hud-label">SCORE</view>
+      <view class="hud-value">{{score}}</view>
+    </view>
+    <view class="hud-center">
+      <view class="color-dot" style="background: {{playerColor}};"></view>
+      <text>{{modeText}}</text>
+    </view>
+    <view class="hud-right">
+      <view class="hud-label">BEST</view>
+      <view class="hud-value">{{bestScore}}</view>
+    </view>
+  </view>
+
+  <view class="combo-bar" wx:if="{{combo > 1 || comboProgress > 0}}">
+    <view class="combo-fill" style="width: {{comboProgress}}%;"></view>
+    <text>{{comboText}}</text>
+  </view>
+
+  <view class="panel-mask" wx:if="{{gameState !== 'playing'}}">
+    <view class="panel">
+      <view class="title">色块大逃亡</view>
+      <view class="subtitle">只吃同色方块，下一秒颜色会变</view>
+
+      <view class="stats">
+        <view class="stat-card">
+          <text class="stat-label">本局</text>
+          <text class="stat-value">{{lastScore}}</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-label">最高</text>
+          <text class="stat-value">{{bestScore}}</text>
+        </view>
+        <view class="stat-card">
+          <text class="stat-label">积分</text>
+          <text class="stat-value">{{coins}}</text>
+        </view>
+      </view>
+
+      <view class="skin-row">
+        <view
+          wx:for="{{skins}}"
+          wx:key="id"
+          class="skin-chip {{selectedSkin === item.id ? 'skin-active' : ''}}"
+          data-id="{{item.id}}"
+          bindtap="selectSkin"
+        >
+          <text>{{item.name}}</text>
+          <text wx:if="{{item.cost}}"> · {{item.cost}}</text>
+        </view>
+      </view>
+
+      <button class="primary-button" bindtap="startGame">
+        {{gameState === 'ended' ? '再来一局' : '开始逃亡'}}
+      </button>
+      <button
+        wx:if="{{gameState === 'ended' && canRevive}}"
+        class="ghost-button"
+        bindtap="reviveGame"
+      >
+        原地复活一次
+      </button>
+      <button class="ghost-button" open-type="share">分享战绩</button>
+      <view class="tip">拖动手指控制小球，Combo 满后短暂无敌并吸附目标；朋友圈可从右上角菜单分享</view>
+    </view>
+  </view>
+</view>
